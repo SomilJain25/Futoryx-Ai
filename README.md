@@ -243,7 +243,7 @@ Gemini AI powers several important features:
 
 Watch the complete working demonstration of Futoryx AI:
 
-**[▶ Watch Futoryx AI Demo](YOUR-GOOGLE-DRIVE-VIDEO-LINK)**
+**[▶ Watch Futoryx AI Demo](https://drive.google.com/file/d/19ZPwvub8gojdzF7N0MrPV6BtzriarfU0/view?usp=sharing)**
 
 The demonstration covers:
 
