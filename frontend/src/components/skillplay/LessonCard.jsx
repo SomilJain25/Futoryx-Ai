@@ -1,5 +1,7 @@
 import { BookOpen, Check, ExternalLink, GraduationCap, PlayCircle, Wrench } from 'lucide-react'
 
+import VideoPicks from './VideoPicks'
+
 const ICONS = { YouTube: PlayCircle, Documentation: BookOpen, Free: GraduationCap, Tutorial: Wrench }
 const KINDS = { revision: 'Revision', practice: 'Extra practice' }
 const STATUS = { pending: 'Not started', started: 'In progress', completed: 'Completed', skipped: 'Skipped' }
@@ -20,13 +22,14 @@ export default function LessonCard({ lesson, locked, busy, onStatus }) {
         <p><strong>Difficulty:</strong> {lesson.difficulty}</p>
         <p><strong>You will be able to:</strong> {lesson.outcome}</p>
         <p><strong>Practical exercise:</strong> {lesson.exercise}</p>
+        <VideoPicks lessonId={lesson.id} />
         <div className="actions">
           {lesson.resources.map((r) => {
             const Icon = ICONS[r.type]
             return <a key={r.type} className="chip" href={r.url} target="_blank" rel="noopener noreferrer"><Icon size={14} />{r.label}<ExternalLink size={12} /></a>
           })}
         </div>
-        <small className="muted">Links open searches for this topic. Check that a source is reliable before relying on it.</small>
+        <small className="muted">The links above open searches for this topic. Check that a source is reliable before relying on it.</small>
         {!locked && (
           <div className="actions">
             {status === 'pending' && <button className="btn" disabled={busy} onClick={() => onStatus(lesson.id, 'started')}>Start lesson</button>}

@@ -45,3 +45,4 @@ export const setLessonStatus = (studentId, careerId, lessonId, status) => post('
 export const generateCheckpoint = (studentId, careerId, moduleId) => post('/api/skillplay/quiz/generate', { studentId, careerId, moduleId })
 export const evaluateCheckpoint = (payload) => post('/api/skillplay/quiz/evaluate', payload)
 export const adaptPlaylist = (payload) => post('/api/skillplay/adapt', payload)
+export const findVideos = (studentId, careerId, lessonId, language) => post('/api/skillplay/videos', { studentId, careerId, lessonId, language })

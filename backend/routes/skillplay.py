@@ -1,10 +1,10 @@
 from fastapi import APIRouter, HTTPException
 
 from models.schemas import (AdaptRequest, CareerId, CheckpointRequest, CheckpointSubmit, LessonRequest,
-                            PlaylistGenerateRequest, StudentId)
+                            PlaylistGenerateRequest, StudentId, VideoRequest)
 from routes.skills import assessment_scores
 from services import skillplay_service as skillplay
-from services import store
+from services import store, youtube_service
 from services.ai_service import AIError
 from services.context import ai_profile, career_context
 
@@ -103,3 +103,13 @@ def adapt(body: AdaptRequest):
                      lambda p, record: skillplay.apply_changes(p, record, body.hours, scores))
     error = finish_adapting(body.studentId, career_id)
     return {"adaptationError": error, "playlist": skillplay.view(skillplay.get_playlist(body.studentId, career_id))}
+
+
+@router.post("/videos")
+def lesson_videos(body: VideoRequest):
+    """Top real YouTube videos for one lesson of the student's playlist."""
+    playlist = skillplay.get_playlist(body.studentId, resolve(body.studentId, body.careerId))
+    lesson = next((x for m in playlist["modules"] for x in m["lessons"] if x["id"] == body.lessonId), None)
+    if not lesson:
+        raise HTTPException(404, "Lesson not found. Reload the playlist.")
+    return {"videos": youtube_service.find_videos(lesson["searchQuery"], body.language, lesson["minutes"])}

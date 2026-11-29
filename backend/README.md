@@ -77,3 +77,11 @@ Tests replace Gemini with a test double, so they need no key. They do not check 
 - Data is a JSON file (`data/store.json`); run one server process.
 - AI roadmaps cover at most 24 weeks.
 - Name and college are stored locally but not sent to Gemini.
+
+## Video picks (optional)
+1. In https://console.cloud.google.com create a project and enable **YouTube Data API v3**.
+2. Under **APIs & Services → Credentials**, create an API key.
+3. Add `YOUTUBE_API_KEY=your_key` to `backend\.env` and restart.
+
+Endpoint: `POST /api/skillplay/videos` (`studentId`, `lessonId`, `careerId?`, `language?` = `en` or `hi`).
+By default Google allows 100 searches a day; results are cached for 30 days.

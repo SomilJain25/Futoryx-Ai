@@ -223,3 +223,8 @@ class CheckpointQuestion(BaseModel):
 
 class CheckpointQuiz(BaseModel):
     questions: list[CheckpointQuestion] = Field(min_length=3, max_length=5)
+
+
+class VideoRequest(CareerScopedRequest):
+    lessonId: str = Field(min_length=1, max_length=64)
+    language: Literal["en", "hi"] = "en"

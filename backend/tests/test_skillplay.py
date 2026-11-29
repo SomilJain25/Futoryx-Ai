@@ -109,3 +109,27 @@ def test_adapt_hours_and_known_skill(client, student, playlist):
 def test_profile_update_keeps_playlist(client, student, playlist):
     client.post("/api/profile", json={**PROFILE, "studentId": student})
     assert client.get(f"/api/skillplay/{student}").json()["id"] == playlist["id"]
+
+
+def test_video_picks(client, student, playlist, monkeypatch):
+    calls = []
+
+    def fake_get(path, params):
+        calls.append(path)
+        if path == "search":
+            return {"items": [{"id": {"videoId": v}} for v in ("short", "long", "good", "same")]}
+        durations = {"short": "PT45S", "long": "PT9H", "good": "PT30M", "same": "PT20M"}
+        return {"items": [{"id": v, "contentDetails": {"duration": d}, "statistics": {"viewCount": "1000", "likeCount": "40"},
+                           "snippet": {"title": v, "channelTitle": "A" if v != "long" else "B"}} for v, d in durations.items()]}
+
+    monkeypatch.setattr(settings, "youtube_api_key", "")
+    body = {"studentId": student, "lessonId": playlist["modules"][0]["lessons"][0]["id"]}
+    assert client.post("/api/skillplay/videos", json=body).status_code == 503
+
+    monkeypatch.setattr(settings, "youtube_api_key", "test")
+    monkeypatch.setattr("services.youtube_service._get", fake_get)
+    videos = client.post("/api/skillplay/videos", json=body).json()["videos"]
+    assert [v["id"] for v in videos] == ["good", "long"]  # no shorts, one per channel
+    assert videos[0]["url"] == "https://www.youtube.com/watch?v=good" and videos[0]["fitsLesson"]
+    client.post("/api/skillplay/videos", json=body)
+    assert calls == ["search", "videos"]  # second request served from cache
