@@ -157,7 +157,7 @@ AI-powered functionality includes:
 
 ## 🚀 Live Demo
 
-**Live Application:** [Open Futoryx AI](https://YOUR-VERCEL-URL)
+**Live Application:** [Open Futoryx AI](https://futoryx-ai.vercel.app)
 
 **Backend API:** https://futoryx-ai.onrender.com
 
