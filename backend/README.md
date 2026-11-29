@@ -1,0 +1,63 @@
+# Futoryx Backend
+
+FastAPI + Gemini backend for **Futoryx — The Future of Career Growth**.
+
+## Run (Windows CMD)
+Needs Python 3.10 or newer. From the `backend` folder:
+
+    python -m venv .venv
+    .venv\Scripts\activate.bat
+    pip install -r requirements.txt
+    copy .env.example .env
+    notepad .env
+    uvicorn main:app --reload --port 8000
+
+API docs: http://localhost:8000/docs — health: http://localhost:8000/health
+
+## Gemini API key
+1. Open https://aistudio.google.com/apikey and sign in with a Google account.
+2. Click **Create API key** and copy it.
+3. In `backend\.env` set `GEMINI_API_KEY=` to that key, then restart the server.
+
+`GEMINI_MODEL` defaults to `gemini-3.8-flash`. Change it if your account offers a different Flash model.
+Free-tier limits and data-use terms are set by Google; check them in AI Studio.
+
+## Connect the frontend
+In a second CMD window, from the `frontend` folder:
+
+    npm install
+    npm run dev
+
+The frontend calls http://localhost:8000 by default. To change it, copy `.env.example` to `.env`
+and set `VITE_API_BASE_URL`. Add other frontend addresses to `FRONTEND_ORIGINS` in `backend\.env`.
+
+## Endpoints
+| Method | Path | Body / query |
+|---|---|---|
+| GET | `/` , `/health` | |
+| POST | `/api/profile` | profile fields, optional `studentId` |
+| GET / DELETE | `/api/profile/{studentId}` | |
+| POST | `/api/career/recommend` | `studentId` |
+| POST | `/api/assessment/generate` | `studentId`, `careerId?`, `count?` |
+| POST | `/api/assessment/evaluate` | `studentId`, `assessmentId`, `answers` {questionId: 0-3} |
+| POST | `/api/skills/gap-analysis` | `studentId`, `careerId?`, `assessment?` |
+| POST | `/api/roadmap/generate` | `studentId`, `careerId?`, `assessment?` |
+| GET | `/api/roadmap/{studentId}` | `?careerId=` |
+| POST | `/api/roadmap/task/complete` | `studentId`, `taskId`, `completed?` |
+| POST | `/api/projects/recommend` | `studentId`, `careerId?` |
+| POST | `/api/interview/generate` | `studentId`, `careerId?` |
+| POST | `/api/interview/mock` | `studentId`, `careerId?`, `focus?`, `previous?` |
+| GET | `/api/progress/{studentId}` | `?careerId=` |
+
+`careerId` defaults to the profile's target career.
+
+## Tests
+    python -m pytest -q
+
+Tests replace Gemini with a test double, so they need no key. They do not check real AI output.
+
+## MVP limits
+- No login: anyone who knows a `studentId` can read it. Do not expose this server publicly as is.
+- Data is a JSON file (`data/store.json`); run one server process.
+- AI roadmaps cover at most 24 weeks.
+- Name and college are stored locally but not sent to Gemini.
