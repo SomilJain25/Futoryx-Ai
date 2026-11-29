@@ -131,3 +131,19 @@ def test_full_student_journey(client, student, ai):
 def test_cors(client):
     response = client.options("/api/profile", headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"})
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_rejected_schema_is_retried_without_limits(client, student, monkeypatch):
+    schemas = []
+
+    def picky(prompt, schema):
+        schemas.append(str(schema))
+        if "minItems" in str(schema):
+            raise ai_service.errors.APIError(400, {"error": {"message": "schema too complex"}})
+        return fake_response(prompt, schema)
+
+    monkeypatch.setattr(settings, "api_key", "test-key")
+    monkeypatch.setattr(ai_service, "_call_gemini", picky)
+    response = client.post("/api/skillplay/generate", json={"studentId": student})
+    assert response.status_code == 200
+    assert len(schemas) == 2 and "minItems" not in schemas[1]
