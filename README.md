@@ -231,7 +231,7 @@ Gemini AI powers several important features:
 
 ## 🌐 Live Application
 
-**Live Website:** [Open Futoryx AI](futoryx-ai.vercel.app)
+**Live Website:** futoryx-ai.vercel.app
 
 **Backend API:** https://futoryx-ai.onrender.com
 
