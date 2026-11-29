@@ -51,6 +51,20 @@ and set `VITE_API_BASE_URL`. Add other frontend addresses to `FRONTEND_ORIGINS` 
 | POST | `/api/interview/mock` | `studentId`, `careerId?`, `focus?`, `previous?` |
 | GET | `/api/progress/{studentId}` | `?careerId=` |
 
+### SkillPlay
+| Method | Path | Body / query |
+|---|---|---|
+| POST | `/api/skillplay/generate` | `studentId`, `careerId?`, `hours?`, `weeks?`, `assessment?`, `missingSkills?`, `replace?` |
+| GET | `/api/skillplay/{studentId}` | `?careerId=` |
+| GET | `/api/skillplay/{studentId}/missions` | `?careerId=` |
+| POST | `/api/skillplay/lesson/complete` | `studentId`, `lessonId`, `status?` |
+| POST | `/api/skillplay/quiz/generate` | `studentId`, `moduleId` |
+| POST | `/api/skillplay/quiz/evaluate` | `studentId`, `moduleId`, `quizId`, `answers` |
+| POST | `/api/skillplay/adapt` | `studentId`, `hours?`, `assessment?` |
+
+Rules (in `services/skillplay_service.py`): pass mark 60%; below that, revision lessons are added.
+A pass below 80% adds practice to the next module. Resource links are searches, not specific pages.
+
 `careerId` defaults to the profile's target career. AI assessments generate exactly 8 questions.
 
 ## Tests

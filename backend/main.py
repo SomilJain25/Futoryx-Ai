@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from config import settings
-from routes import assessment, career, interview, profile, progress, projects, roadmap, skills
+from routes import assessment, career, interview, profile, progress, projects, roadmap, skillplay, skills
 from services.ai_service import AIError
 
 app = FastAPI(title="Futoryx API", description="Your future, intelligently built.", version="1.0.0")
@@ -17,7 +17,7 @@ app.add_middleware(
 )
 
 
-for module in (profile, career, assessment, skills, roadmap, projects, interview, progress):
+for module in (profile, career, assessment, skills, roadmap, projects, interview, progress, skillplay):
     app.include_router(module.router)
 
 

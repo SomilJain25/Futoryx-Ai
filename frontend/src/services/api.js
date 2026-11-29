@@ -37,3 +37,11 @@ export const getProgress = (studentId, careerId) => apiRequest(`/api/progress/${
 export const recommendProjects = (studentId, careerId) => post('/api/projects/recommend', { studentId, careerId })
 export const generateInterview = (studentId, careerId) => post('/api/interview/generate', { studentId, careerId })
 export const mockInterview = (studentId, careerId, previous) => post('/api/interview/mock', { studentId, careerId, previous })
+
+// SkillPlay
+export const generatePlaylist = (payload) => post('/api/skillplay/generate', payload)
+export const getPlaylist = (studentId, careerId) => apiRequest(`/api/skillplay/${studentId}?careerId=${careerId}`)
+export const setLessonStatus = (studentId, careerId, lessonId, status) => post('/api/skillplay/lesson/complete', { studentId, careerId, lessonId, status })
+export const generateCheckpoint = (studentId, careerId, moduleId) => post('/api/skillplay/quiz/generate', { studentId, careerId, moduleId })
+export const evaluateCheckpoint = (payload) => post('/api/skillplay/quiz/evaluate', payload)
+export const adaptPlaylist = (payload) => post('/api/skillplay/adapt', payload)

@@ -17,6 +17,7 @@ export function AppProvider({ children }) {
 
   const actions = useMemo(() => ({
     saveProfile: (profile) => setData((d) => ({ ...d, profile, targetCareer: profile.targetCareer, ai: {} })),
+    setHours: (hours) => setData((d) => ({ ...d, profile: d.profile && { ...d.profile, hours } })),
     setStudentId: (studentId) => setData((d) => (d.studentId === studentId ? d : { ...d, studentId })),
     saveAI: (key, value) => setData((d) => ({ ...d, ai: { ...d.ai, [key]: value } })),
     saveAiRoadmap: (careerId, plan) => setData((d) => {

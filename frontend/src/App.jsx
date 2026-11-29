@@ -13,6 +13,7 @@ const CareerExplorer = lazy(() => import('./pages/CareerExplorer'))
 const SkillAssessment = lazy(() => import('./pages/SkillAssessment'))
 const SkillGap = lazy(() => import('./pages/SkillGap'))
 const Roadmap = lazy(() => import('./pages/Roadmap'))
+const SkillPlay = lazy(() => import('./pages/SkillPlay'))
 const Projects = lazy(() => import('./pages/Projects'))
 const Progress = lazy(() => import('./pages/Progress'))
 const InterviewPrep = lazy(() => import('./pages/InterviewPrep'))
@@ -20,7 +21,7 @@ const Settings = lazy(() => import('./pages/Settings'))
 
 const ROUTES = [
   ['/', Dashboard], ['/onboarding', Onboarding], ['/careers', CareerExplorer], ['/assessment', SkillAssessment],
-  ['/skill-gap', SkillGap], ['/roadmap', Roadmap], ['/projects', Projects], ['/progress', Progress],
+  ['/skill-gap', SkillGap], ['/roadmap', Roadmap], ['/skillplay', SkillPlay], ['/projects', Projects], ['/progress', Progress],
   ['/interview', InterviewPrep], ['/settings', Settings],
 ]
 

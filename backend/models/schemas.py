@@ -154,3 +154,72 @@ class MockQuestion(BaseModel):
     question: Text
     sampleAnswer: Text
     lookingFor: list[Text] = Field(min_length=1)
+
+
+# ---------- SkillPlay ----------
+class PlaylistGenerateRequest(CareerScopedRequest):
+    assessment: list[SkillScore] = Field(default_factory=list, max_length=20)
+    missingSkills: list[ShortText] = Field(default_factory=list, max_length=30)
+    hours: int | None = Field(default=None, ge=1, le=80)
+    weeks: int | None = Field(default=None, ge=1, le=104)
+    replace: bool = False  # an existing playlist is only overwritten when asked
+
+
+class LessonRequest(CareerScopedRequest):
+    lessonId: str = Field(min_length=1, max_length=64)
+    status: Literal["pending", "started", "completed"] = "completed"
+
+
+class CheckpointRequest(CareerScopedRequest):
+    moduleId: str = Field(min_length=1, max_length=64)
+
+
+class CheckpointSubmit(CheckpointRequest):
+    quizId: str = Field(min_length=8, max_length=64)
+    answers: dict[str, int]
+
+
+class AdaptRequest(CareerScopedRequest):
+    hours: int | None = Field(default=None, ge=1, le=80)
+    assessment: list[SkillScore] = Field(default_factory=list, max_length=20)
+
+
+class Lesson(BaseModel):
+    title: Text
+    objective: Text
+    difficulty: Level
+    minutes: int = Field(ge=10, le=180)
+    outcome: Text
+    exercise: Text
+    searchQuery: Text = Field(description="Short topic phrase for a web search. Never a URL.")
+
+
+class Module(BaseModel):
+    title: Text
+    skill: Text
+    difficulty: Level
+    outcome: Text
+    lessons: list[Lesson] = Field(min_length=1, max_length=5)
+
+
+class PlaylistPlan(BaseModel):
+    title: Text
+    summary: Text
+    modules: list[Module] = Field(min_length=2, max_length=6)
+
+
+class SupportPlan(BaseModel):
+    reason: Text
+    lessons: list[Lesson] = Field(min_length=1, max_length=3)
+
+
+class CheckpointQuestion(BaseModel):
+    concept: Text
+    question: Text
+    options: list[Text] = Field(min_length=4, max_length=4)
+    answer: int = Field(ge=0, le=3, description="Zero-based index of the correct option")
+    explanation: Text
+
+
+class CheckpointQuiz(BaseModel):
+    questions: list[CheckpointQuestion] = Field(min_length=3, max_length=5)
