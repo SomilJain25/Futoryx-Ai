@@ -7,9 +7,15 @@ from routes import assessment, career, interview, profile, progress, projects, r
 from services.ai_service import AIError
 
 app = FastAPI(title="Futoryx API", description="Your future, intelligently built.", version="1.0.0")
+
 app.add_middleware(
-    CORSMiddleware, allow_origins=settings.origins, allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"],
+    CORSMiddleware,
+    allow_origins=settings.origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
+
 
 for module in (profile, career, assessment, skills, roadmap, projects, interview, progress):
     app.include_router(module.router)
