@@ -243,9 +243,9 @@ Gemini AI powers several important features:
 
 Watch the complete working demonstration of Futoryx AI:
 
-**[▶ Watch Futoryx AI Demo](https://drive.google.com/file/d/19ZPwvub8gojdzF7N0MrPV6BtzriarfU0/view?usp=sharing)**
+**[▶ Watch Futoryx AI Demo](https://drive.google.com/file/d/18o7QT69QpwKD3aV7pBNIpvLwatDBkU4E/view?usp=sharing)**
 
-https://drive.google.com/file/d/19ZPwvub8gojdzF7N0MrPV6BtzriarfU0/view?usp=sharing
+https://drive.google.com/file/d/18o7QT69QpwKD3aV7pBNIpvLwatDBkU4E/view?usp=sharing
 The demonstration covers:
 
 - Career discovery and personalized recommendations.
