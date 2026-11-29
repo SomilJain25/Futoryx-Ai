@@ -19,7 +19,9 @@ API docs: http://localhost:8000/docs — health: http://localhost:8000/health
 2. Click **Create API key** and copy it.
 3. In `backend\.env` set `GEMINI_API_KEY=` to that key, then restart the server.
 
-`GEMINI_MODEL` defaults to `gemini-3.8-flash`. Change it if your account offers a different Flash model.
+`GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`, Google's stable, fast Flash-Lite model.
+Gemini requests have a 30-second timeout by default (`GEMINI_TIMEOUT_SECONDS`) and temporarily
+failed 503/504 requests are retried up to three times with exponential backoff.
 Free-tier limits and data-use terms are set by Google; check them in AI Studio.
 
 ## Connect the frontend
@@ -49,7 +51,7 @@ and set `VITE_API_BASE_URL`. Add other frontend addresses to `FRONTEND_ORIGINS` 
 | POST | `/api/interview/mock` | `studentId`, `careerId?`, `focus?`, `previous?` |
 | GET | `/api/progress/{studentId}` | `?careerId=` |
 
-`careerId` defaults to the profile's target career.
+`careerId` defaults to the profile's target career. AI assessments generate exactly 8 questions.
 
 ## Tests
     python -m pytest -q

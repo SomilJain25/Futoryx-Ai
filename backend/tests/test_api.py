@@ -52,12 +52,45 @@ def test_malformed_ai_output(client, student, monkeypatch, reply):
 
 
 def test_ai_timeout(client, student, monkeypatch):
+    calls = []
+    delays = []
+
     def slow(*_):
+        calls.append(1)
         raise httpx.ReadTimeout("slow")
 
     monkeypatch.setattr(settings, "api_key", "test-key")
     monkeypatch.setattr(ai_service, "_call_gemini", slow)
-    assert client.post("/api/career/recommend", json={"studentId": student}).status_code == 504
+    monkeypatch.setattr(ai_service.time, "sleep", delays.append)
+    response = client.post("/api/career/recommend", json={"studentId": student})
+    assert response.status_code == 504
+    assert "after 3 attempts" in response.json()["detail"]
+    assert len(calls) == 3
+    assert delays == [1, 2]
+
+
+@pytest.mark.parametrize("status", [503, 504])
+def test_temporary_gemini_errors_retry_three_times(client, student, monkeypatch, status):
+    calls = []
+    delays = []
+
+    def unavailable(*_):
+        calls.append(1)
+        raise ai_service.errors.APIError(status, {"error": {"message": "temporary"}})
+
+    monkeypatch.setattr(settings, "api_key", "test-key")
+    monkeypatch.setattr(ai_service, "_call_gemini", unavailable)
+    monkeypatch.setattr(ai_service.time, "sleep", delays.append)
+    response = client.post("/api/career/recommend", json={"studentId": student})
+    assert response.status_code == status
+    assert "Gemini" in response.json()["detail"]
+    assert len(calls) == 3
+    assert delays == [1, 2]
+
+
+def test_assessment_rejects_non_eight_question_count(client, student):
+    response = client.post("/api/assessment/generate", json={"studentId": student, "count": 6})
+    assert response.status_code == 422
 
 
 def test_full_student_journey(client, student, ai):

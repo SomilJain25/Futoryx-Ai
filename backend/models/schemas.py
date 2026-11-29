@@ -50,7 +50,7 @@ class PlanRequest(CareerScopedRequest):
 
 
 class AssessmentGenerateRequest(CareerScopedRequest):
-    count: int = Field(default=8, ge=4, le=12)
+    count: Literal[8] = 8
 
 
 class EvaluateRequest(StudentRequest):

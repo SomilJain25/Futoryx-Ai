@@ -23,9 +23,10 @@ def generate_assessment(body: AssessmentGenerateRequest):
                 raise ValueError("duplicate options")
 
     quiz = generate(
-        f"Write {body.count} multiple-choice questions assessing readiness for {title}. "
+        f"Write 8 multiple-choice questions (exactly 8) assessing readiness for {title}. "
         "Each has 4 distinct options and exactly one correct answer. Spread them across the listed skills, "
-        "use the skill names exactly, vary the position of the correct answer, and match the student's level.",
+        "use the skill names exactly, vary the position of the correct answer, and match the student's "
+        "experience level.",
         {"skills": skills, "profile": ai_profile(student)},
         Quiz,
         check,
