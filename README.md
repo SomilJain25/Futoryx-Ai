@@ -245,6 +245,7 @@ Watch the complete working demonstration of Futoryx AI:
 
 **[▶ Watch Futoryx AI Demo](https://drive.google.com/file/d/19ZPwvub8gojdzF7N0MrPV6BtzriarfU0/view?usp=sharing)**
 
+https://drive.google.com/file/d/19ZPwvub8gojdzF7N0MrPV6BtzriarfU0/view?usp=sharing
 The demonstration covers:
 
 - Career discovery and personalized recommendations.
