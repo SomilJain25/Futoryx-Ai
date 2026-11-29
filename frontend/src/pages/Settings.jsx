@@ -3,17 +3,17 @@ import { Link } from 'react-router-dom'
 import PageHeader from '../components/common/PageHeader'
 import Card from '../components/common/Card'
 import { useAppData } from '../hooks/useAppData'
-import { apiBaseUrl, deleteProfile, getHealth } from '../services/api'
+import { deleteProfile, getHealth } from '../services/api'
 
 export default function Settings() {
   const { data, profile, career, studentId, reset, notify } = useAppData()
 
-  const [status, setStatus] = useState('Checking…')
+  const [aiAvailable, setAiAvailable] = useState(null)
 
   useEffect(() => {
     getHealth()
-      .then((h) => setStatus(h.aiConfigured ? `Connected. AI model: ${h.model}` : 'Connected, but GEMINI_API_KEY is not set in backend/.env.'))
-      .catch((error) => setStatus(error.message))
+      .then((health) => setAiAvailable(health.status === 'ok' && health.aiConfigured))
+      .catch(() => setAiAvailable(false))
   }, [])
 
   const exportData = () => {
@@ -51,9 +51,15 @@ export default function Settings() {
           <button className="btn btn-danger" onClick={clear}>Delete all data</button>
         </div>
       </Card>
-      <Card title="AI backend">
-        <p>{status}</p>
-        <small className="muted">{apiBaseUrl}</small>
+      <Card>
+        <p
+          className={`service-status ${aiAvailable === null ? 'service-status--checking' : aiAvailable ? 'service-status--connected' : 'service-status--unavailable'}`}
+          role="status"
+          aria-live="polite"
+        >
+          <span className="service-status__dot" aria-hidden="true" />
+          {aiAvailable === null ? 'Checking AI Services…' : aiAvailable ? 'AI Services Connected' : 'AI Services Temporarily Unavailable'}
+        </p>
       </Card>
     </div>
   )

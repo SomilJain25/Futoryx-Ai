@@ -39,6 +39,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .eyebrow { color: var(--accent-text); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; }
 .good { color: #246b45; }
 .bad, .error { color: #b42318; }
+.service-status { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+.service-status__dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--muted); }
+.service-status--connected { color: #246b45; }
+.service-status--connected .service-status__dot { background: #2f9e62; }
+.service-status--unavailable { color: #b42318; }
+.service-status--unavailable .service-status__dot { background: #b42318; }
 
 /* Layout */
 .shell { display: flex; min-height: 100vh; }

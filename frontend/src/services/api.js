@@ -1,8 +1,6 @@
 // Single place that talks to the backend. No API keys belong in frontend code.
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')
 
-export const apiBaseUrl = BASE_URL
-
 export async function apiRequest(path, { method = 'GET', body, timeout = 130000 } = {}) {
   let response
   try {
